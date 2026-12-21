@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 const TROVE_APP_STORE_URL =
-  "https://apps.apple.com/us/app/trove-private-document-vault/id6756923561";
+  "https://apps.apple.com/app/trove-private-document-vault/id6756923561";
 
 export default function Home() {
   return (
