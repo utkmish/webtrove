@@ -7,6 +7,9 @@ import { TroveLogo } from "@/components/TroveLogo";
 import Link from "next/link";
 import Image from "next/image";
 
+const TROVE_APP_STORE_URL =
+  "https://apps.apple.com/app/trove-private-document-vault/id6756923561";
+
 export default function Home() {
   return (
     <div className="min-h-screen relative">
@@ -32,7 +35,7 @@ export default function Home() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <GoldButton
-                href="https://apps.apple.com/app/trove"
+                href={TROVE_APP_STORE_URL}
                 external
                 className="text-base"
               >
@@ -171,57 +174,27 @@ export default function Home() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-black">
-              Simple <span className="text-gradient-gold">Pricing</span>
+              Trove <span className="text-gradient-gold">Pro</span>
             </h2>
             <p className="text-black/70">
-              Start with Pro to unlock unlimited document storage.
+              Unlock unlimited document storage with Trove Pro.
+              Check the App Store for pricing in your region.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
-            {/* Monthly */}
-            <GlassCard className="text-center">
-              <h3 className="text-lg font-semibold mb-2 text-black">Monthly</h3>
-              <div className="mb-4">
-                <span className="text-4xl font-bold text-black">$4.99</span>
-                <span className="text-black/60">/month</span>
-              </div>
-              <ul className="text-left space-y-3 mb-6">
-                {["Unlimited documents", "AES-256 encryption", "Smart OCR search", "Priority support"].map((feature) => (
-                  <li key={feature} className="flex items-center gap-2 text-sm text-black/80">
-                    <Check className="w-4 h-4 text-gold-dark" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <GoldButton href="https://apps.apple.com/app/trove" external className="w-full">
-                Get Started
-              </GoldButton>
-            </GlassCard>
-
-            {/* Annual */}
-            <GlassCard gold className="text-center relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full gradient-gold text-black text-xs font-semibold">
-                Best Value
-              </div>
-              <h3 className="text-lg font-semibold mb-2 text-black">Annual</h3>
-              <div className="mb-4">
-                <span className="text-4xl font-bold text-gradient-gold">$24.99</span>
-                <span className="text-black/60">/year</span>
-              </div>
-              <p className="text-sm text-gold-dark font-medium mb-4">Save $35/year</p>
-              <ul className="text-left space-y-3 mb-6">
-                {["Everything in Monthly", "2 months free", "Early access to features", "Priority support"].map((feature) => (
-                  <li key={feature} className="flex items-center gap-2 text-sm text-black/80">
-                    <Check className="w-4 h-4 text-gold-dark" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <GoldButton href="https://apps.apple.com/app/trove" external className="w-full">
-                Get Annual
-              </GoldButton>
-            </GlassCard>
+            {[
+              { name: "Monthly", interval: "Billed monthly", gold: false },
+              { name: "Annual", interval: "Billed annually", gold: true },
+            ].map((plan) => (
+              <GlassCard key={plan.name} gold={plan.gold} className="text-center">
+                <h3 className="text-2xl font-semibold mb-2 text-black">{plan.name}</h3>
+                <p className="mb-6 text-sm text-black/70">{plan.interval}</p>
+                <GoldButton href={TROVE_APP_STORE_URL} external className="w-full">
+                  View on App Store
+                </GoldButton>
+              </GlassCard>
+            ))}
           </div>
         </div>
       </section>
